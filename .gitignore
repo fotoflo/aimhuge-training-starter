@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+.pnpm-store
+
+# next
+/.next
+/out
+next-env.d.ts
+
+# production
+/build
+
+# env — never commit real secrets; .env.example IS committed
+.env
+.env.local
+.env*.local
+
+# vercel
+.vercel
+
+# supabase local
+/supabase/.branches
+/supabase/.temp
+
+# misc
+.DS_Store
+*.pem
+/coverage
+*.tsbuildinfo

@@ -1,0 +1,13 @@
+{
+  "//": "Example MCP server config for Claude Code. Uncomment a server and fill in credentials. Docs: https://docs.claude.com/en/docs/claude-code/mcp",
+  "mcpServers": {
+    "supabase": {
+      "//": "Lets Claude inspect your Supabase schema, run read queries, etc. Get a personal access token at https://supabase.com/dashboard/account/tokens and set SUPABASE_ACCESS_TOKEN in your shell.",
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
