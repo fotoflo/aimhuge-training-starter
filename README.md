@@ -21,23 +21,46 @@ time directing an AI pair-programmer instead of fighting setup.
 
 ## Quick start
 
+You'll bring your own free Supabase project — it takes about five minutes.
+
+### 1. Install (this repo uses pnpm)
+
 ```bash
-# 1. Install (this repo uses pnpm)
 pnpm install
-
-# 2. Configure environment
 cp .env.example .env.local
-#    → fill in your Supabase URL + anon key (Supabase dashboard → Project Settings → API)
+```
 
-# 3. Set up the database
-#    Option A — hosted: paste supabase/migrations/0001_init.sql into the SQL editor
-#    Option B — local:  supabase start && supabase db reset
+### 2. Create your Supabase project
 
-# 4. Run it
+1. Go to [database.new](https://database.new) and create a free project. Give it
+   a name and a database password (any region is fine).
+2. Wait ~2 minutes for it to provision.
+3. Open **Project Settings → API** and copy two values into `.env.local`:
+   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+   - **anon / public** key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+### 3. Create the database table
+
+In the Supabase dashboard, open the **SQL Editor**, paste the contents of
+[`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql), and run
+it. (Prefer the CLI? `supabase link` then `supabase db push`.)
+
+### 4. Allow the magic-link redirect
+
+**Authentication → URL Configuration:**
+
+- **Site URL:** `http://localhost:3000`
+- **Redirect URLs:** add `http://localhost:3000/auth/confirm`
+
+> Skip this and sign-in emails will send but the link won't log you in.
+
+### 5. Run it
+
+```bash
 pnpm run dev          # http://localhost:3000
 ```
 
-Sign in with a magic link, and you'll land on the dashboard.
+Sign in with your email, click the magic link, and you'll land on the dashboard.
 
 ## Everyday commands
 
@@ -49,16 +72,20 @@ pnpm run test:e2e     # Puppeteer smoke test (run after a build)
 pnpm run env:sync     # push .env.local → Vercel (all environments)
 ```
 
-## Deploying to Vercel
+## Deploying to your own Vercel
 
-1. Push this repo to GitHub and import it at [vercel.com/new](https://vercel.com/new).
-2. Add your environment variables. The easy way:
+1. Click **Use this template** on GitHub to make your own copy, then import it at
+   [vercel.com/new](https://vercel.com/new).
+2. Push your environment variables. The easy way:
    ```bash
-   vercel link          # once, to connect the local repo to the project
-   pnpm run env:sync    # pushes everything in .env.local
+   vercel link          # once, to connect the local repo to the Vercel project
+   pnpm run env:sync    # pushes everything in .env.local to all environments
    ```
-3. Set `NEXT_PUBLIC_SITE_URL` to your production URL, and add
-   `https://YOUR-DOMAIN/auth/confirm` to Supabase → Authentication → URL Configuration.
+3. Set `NEXT_PUBLIC_SITE_URL` to your real production URL (e.g.
+   `https://your-app.vercel.app`).
+4. Back in Supabase → **Authentication → URL Configuration**, set the **Site URL**
+   to your production URL and add `https://YOUR-DOMAIN/auth/confirm` to the
+   **Redirect URLs**. (Same step as local — production just needs its own entry.)
 
 ### The env rule
 

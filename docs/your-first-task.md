@@ -6,11 +6,11 @@ produces, and ship it.
 
 ## Before you start
 
-Make sure the app runs:
+Make sure the app runs first — follow the **Quick start** in the
+[README](../README.md#quick-start) to create your own free Supabase project and
+fill in `.env.local`. Then:
 
 ```bash
-pnpm install
-cp .env.example .env.local   # then fill in your Supabase values
 pnpm run dev                 # open http://localhost:3000
 ```
 
