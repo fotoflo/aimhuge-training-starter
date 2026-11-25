@@ -23,16 +23,33 @@
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.48.0",
-    "next": "^16.0.0",
+    "next": "^16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "zod": "^3.24.0"
+    "zod": "^4.6.7"
   },
   "optionalDependencies": {
     "resend": "^4.0.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "puppeteer", "sharp", "unrs-resolver"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "puppeteer",
+      "sharp",
+      "unrs-resolver"
+    ],
+    "overrides": {
+      "esbuild@>=0.28.0 <0.28.1": "^0.28.1",
+      "brace-expansion@>=1.0.0 <1.1.21": "^1.1.21",
+      "js-yaml@>=4.0.0 <4.3.2": "^4.3.2",
+      "postcss@>=8.0.0 <8.5.23": "^8.5.23",
+      "ip-address@>=10.0.0 <10.7.4": "^10.7.4",
+      "nanoid@>=3.0.0 <3.3.18": "^3.3.18",
+      "basic-ftp@>=6.0.0 <6.2.4": "^6.2.4",
+      "source-map-js@>=1.0.0 <1.2.2": "^1.2.2",
+      "vite@>=7.0.0 <7.3.7": "^7.3.7",
+      "zod@>=4.0.0 <4.6.6": "^4.6.6"
+    }
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
@@ -40,11 +57,12 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.18.0",
-    "eslint-config-next": "^16.0.0",
+    "eslint-config-next": "^16.4.6",
     "prettier": "^3.4.0",
-    "puppeteer": "^24.0.0",
+    "puppeteer": "^25.19.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
   }
 }
